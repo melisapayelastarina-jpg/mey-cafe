@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Cafe with you</title>
+        <link rel="stylesheet" href="style (6).css">
+    </head>
+    <body>
+
+        <!-- ═══ NAVBAR ══════════════════════════════════════ -->
+        <nav>
+            <div class="wrapper">
+                <div class="logo"><a href='' > Cafe with you </a></div>
+                <div class="menu">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu (8).html">Menu</a></li>
+                        <li><a href="pembayran (5).html" class="cart-link">Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                        <li><a href="kritik-saran (1).html" class="btn-reserve">Kritik &amp; Saran</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ═══ MENU ══════════════════════════════════════════ -->
+        <section class="products menu-page">
+            <div class="tengah">
+                <p class="deskripsi">Menu Kami</p>
+                <h2>Pilihan Favorit</h2>
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-filter="semua">Semua</button>
+                    <button class="tab-btn" data-filter="Canvas & Cat">Art happy</button>
+                    <button class="tab-btn" data-filter="Cold drink">Cold drink</button>
+                    <button class="tab-btn" data-filter="Dessert">Dessert</button>
+                </div>
+
+                <div class="product-grid">
+
+                    <!-- canvas & cat -->
+                    <div class="card" data-category="Canvas & Cat">
+                        <span class="badge">New</span>
+                        <img src="https://i.pinimg.com/webp70/736x/49/dd/bf/49ddbf6d9caf39e752a5425486fc68b1.webp" alt="Sepaket alat lukis">
+                        <h3>Sepaket alat lukis</h3>
+                        <p class="price"><span class="new">Rp 30.000</span></p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Sepaket alat lukis"
+                            data-price="30000"
+                            data-art="true"
+                            data-img="https://i.pinimg.com/webp70/736x/49/dd/bf/49ddbf6d9caf39e752a5425486fc68b1.webp">
+                             Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Canvas & Cat">
+                        <span class="badge">New</span>
+                        <img src="https://i.pinimg.com/736x/3d/13/e1/3d13e1f8880e1c9fabe6c6a088087716.jpg" alt="sepaket totebag lukis">
+                        <h3>sepaket totebag lukis</h3>
+                        <p class="price"><span class="new">Rp 28.000</span></p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="sepaket totebag lukis"
+                            data-price="28000"
+                            data-art="true"
+                            data-img="https://i.pinimg.com/736x/3d/13/e1/3d13e1f8880e1c9fabe6c6a088087716.jpg">
+                             Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Canvas & Cat">
+                        <span class="badge">New</span>
+                        <img src="https://i.pinimg.com/736x/0d/a8/6b/0da86b4be7f4a174652273fd97c469ec.jpg" alt="Totebag cute">
+                        <h3>Totebag cute</h3>
+                        <p class="price"><span class="new">Rp 20.000</span></p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Totebag cute"
+                            data-price="20000"
+                            data-art="true"
+                            data-img="https://i.pinimg.com/736x/0d/a8/6b/0da86b4be7f4a174652273fd97c469ec.jpg">
+                             Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Canvas & Cat">
+                        <span class="badge">New</span>
+                        <img src="https://i.pinimg.com/736x/31/5a/ce/315ace3260414637e147c1abc947ce33.jpg" alt="Cangkir aesthetic">
+                        <h3>Cangkir aesthetic</h3>
+                        <p class="price"><span class="new">Rp 33.000</span></p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Cangkir aesthetic"
+                            data-price="33000"
+                            data-art="true"
+                            data-img="https://i.pinimg.com/736x/31/5a/ce/315ace3260414637e147c1abc947ce33.jpg">
+                             Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Canvas & Cat">
+                        <span class="badge">New</span>
+                        <img src="https://i.pinimg.com/webp70/736x/09/9d/ab/099dabbc8a0c5c3056d582647c3d6274.webp" alt="Stickers cute">
+                        <h3>Stickers cute</h3>
+                        <p class="price"><span class="new">Rp 5.000</span></p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Stickers cute"
+                            data-price="5000"
+                            data-art="true"
+                            data-img="https://i.pinimg.com/webp70/736x/09/9d/ab/099dabbc8a0c5c3056d582647c3d6274.webp">
+                             Add To Cart
+                        </button>
+                    </div>
+
+                    <!-- cold drink -->
+                    <div class="card" data-category="Cold drink">
+                        <img src="https://i.pinimg.com/736x/dd/e7/c3/dde7c3f1e6c5fd270fa9b0830da2a4b6.jpg" alt="Pinky rose tea">
+                        <h3>Pinky rose tea</h3>
+                        <p class="price">Rp 28.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Pinky rose tea"
+                            data-price="28000"
+                            data-img="https://i.pinimg.com/736x/dd/e7/c3/dde7c3f1e6c5fd270fa9b0830da2a4b6.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Cold drink">
+                        <img src="https://i.pinimg.com/736x/0a/fb/8e/0afb8ea9590f40330408ef9d71460a72.jpg" alt="Purple Rain Refresher">
+                        <h3>Purple Rain Refresher</h3>
+                        <p class="price">Rp 25.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Purple Rain Refresher"
+                            data-price="25000"
+                            data-img="https://i.pinimg.com/736x/0a/fb/8e/0afb8ea9590f40330408ef9d71460a72.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Cold drink">
+                        <img src="https://i.pinimg.com/1200x/8e/0e/ff/8e0effa24aacbc1eba4646b84a1529f1.jpg" alt="Electric Yellow">
+                        <h3>Electric Yellow</h3>
+                        <p class="price">Rp 28.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Electric Yellow"
+                            data-price="28000"
+                            data-img="https://i.pinimg.com/1200x/8e/0e/ff/8e0effa24aacbc1eba4646b84a1529f1.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Cold drink">
+                        <img src="https://i.pinimg.com/736x/92/c5/08/92c5088c582833ec6f36609337b71eee.jpg" alt="Milk-O-Graphy">
+                        <h3>Milk-O-Graphy</h3>
+                        <p class="price">Rp 24.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Milk-O-Graphy"
+                            data-price="24000"
+                            data-img="https://i.pinimg.com/736x/92/c5/08/92c5088c582833ec6f36609337b71eee.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Cold drink">
+                        <img src="https://i.pinimg.com/736x/5e/1d/fa/5e1dfa83f8c98d9534d1d8b43a15cce5.jpg" alt="White Silk Macchiato">
+                        <h3>White Silk Macchiato</h3>
+                        <p class="price">Rp 25.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="White Silk Macchiato"
+                            data-price="25000"
+                            data-img="https://i.pinimg.com/736x/5e/1d/fa/5e1dfa83f8c98d9534d1d8b43a15cce5.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <!-- dessert -->
+                    <div class="card" data-category="Dessert">
+                        <img src="https://i.pinimg.com/736x/d8/46/69/d84669b01464286cdb792d695616505b.jpg" alt="Donutt imutt">
+                        <h3>Donutt imutt</h3>
+                        <p class="price">Rp 25.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Donutt imutt"
+                            data-price="25000"
+                            data-img="https://i.pinimg.com/736x/d8/46/69/d84669b01464286cdb792d695616505b.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Dessert">
+                        <img src="https://i.pinimg.com/736x/0e/c2/89/0ec289492947872976c5c52215280faa.jpg" alt="Tilamisuu cake">
+                        <h3>Tilamisuu cake</h3>
+                        <p class="price">Rp 22.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Tilamisuu cake"
+                            data-price="22000"
+                            data-img="https://i.pinimg.com/736x/0e/c2/89/0ec289492947872976c5c52215280faa.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Dessert">
+                        <img src="https://i.pinimg.com/1200x/a1/cf/56/a1cf56db16d6d2d53465dbece6d86d62.jpg" alt="Bluberry case cake">
+                        <h3>Bluberry case cake</h3>
+                        <p class="price">Rp 27.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Bluberry case cake"
+                            data-price="27000"
+                            data-img="https://i.pinimg.com/1200x/a1/cf/56/a1cf56db16d6d2d53465dbece6d86d62.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Dessert">
+                        <img src="https://i.pinimg.com/736x/1d/9e/9a/1d9e9a5318c30d72e6bb0a3f96435af4.jpg" alt="Summer Berry Drizzle">
+                        <h3>Summer Berry Drizzle</h3>
+                        <p class="price">Rp 24.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Summer Berry Drizzle"
+                            data-price="24000"
+                            data-img="https://i.pinimg.com/736x/1d/9e/9a/1d9e9a5318c30d72e6bb0a3f96435af4.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                    <div class="card" data-category="Dessert">
+                        <img src="https://i.pinimg.com/736x/62/d4/00/62d400b6e65bec94385ef5eb15864524.jpg" alt="Cute cake">
+                        <h3>Cute cake</h3>
+                        <p class="price">Rp 25.000</p>
+                        <button class="btn-about add-cart-btn"
+                            data-name="Cute cake"
+                            data-price="25000"
+                            data-img="https://i.pinimg.com/736x/62/d4/00/62d400b6e65bec94385ef5eb15864524.jpg">
+                            Add To Cart
+                        </button>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ BARISTA ══════════════════════════════════════ -->
+
+        <!-- ═══ TOAST NOTIF ═══════════════════════════════════ -->
+        <div id="toast" style="
+            display:none; position:fixed; bottom:24px; right:24px;
+            background:#333; color:#fff; padding:12px 20px;
+            border-radius:8px; font-size:14px; z-index:999;
+        ">✓ Item ditambahkan ke keranjang!</div>
+
+        <script>
+            // ── Tab filter ──────────────────────────────────────
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    const cat = btn.dataset.filter;
+                    document.querySelectorAll(".card").forEach(card => {
+                        card.style.display = (cat === "semua" || card.dataset.category === cat) ? "flex" : "none";
+                    });
+                });
+            });
+
+            // ── Add to cart ─────────────────────────────────────
+            document.querySelectorAll(".add-cart-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    let cart = JSON.parse(localStorage.getItem('cafeCart') || '[]');
+                    const name  = btn.dataset.name;
+                    const isArt = btn.dataset.art === 'true';
+                    const found = cart.find(i => i.name === name);
+                    if (found) {
+                        found.qty += 1;
+                    } else {
+                        cart.push({ name, price: +btn.dataset.price, img: btn.dataset.img, qty: 1, isArt });
+                    }
+                    localStorage.setItem('cafeCart', JSON.stringify(cart));
+                    updateCartCount();
+                    showToast();
+                });
+            });
+
+            function updateCartCount() {
+                const cart  = JSON.parse(localStorage.getItem('cafeCart') || '[]');
+                const total = cart.reduce((s, i) => s + i.qty, 0);
+                document.querySelectorAll('[data-cart-count]').forEach(el => el.textContent = total);
+            }
+
+            function showToast() {
+                const t = document.getElementById('toast');
+                t.style.display = 'block';
+                setTimeout(() => t.style.display = 'none', 2000);
+            }
+
+            updateCartCount();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1317 @@
+/* RESET DASAR*/
+* {
+    text-decoration: none; /* Hapus garis bawah dari semua elemen (terutama link) */
+    margin: 0px;           /* Hapus jarak luar bawaan */
+    padding: 0px;          /* Hapus jarak dalam bawaan */
+}
+
+/* BODY (Seluruh halaman)*/
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'open sans', sans-serif; /* Font utama halaman */
+    background-color: #f7c1e6c5;          /* Warna latar belakang pink muda */
+}
+/*WRAPPER Kotak pembungkus isi halaman agar tidak melebar ke tepi layar.Bekerja seperti "margin kanan-kiri" yang otomatis.*/
+.wrapper {
+    width: 90%;        /* Lebar 90% dari layar, menyisakan 5% di kiri dan kanan */
+    max-width: 1100px; /* Batas maksimal — agar tidak terlalu lebar di monitor besar */
+    margin: auto;      /* Otomatis menempatkan wrapper di tengah halaman */
+}
+/* LOGO DI NAVBAR Gaya untuk teks logo "Cafe with you" di pojok kiri atas. */
+.logo a {
+    font-size: 25px;
+    font-weight: 750;
+    float: left;                           /* Dorong logo ke sisi kiri */
+    font-family: 'Cormorant Garamond', serif; /* Font serif elegan */
+    color: #8f5f76;                        /* Warna coklat-rose */
+}
+
+/*MENU NAVIGASI (daftar link) Mendorong daftar menu ke sisi kanan navbar.*/
+.menu {
+    float: right; /* Menu (Home, About, dll) berada di kanan */
+}
+/*NAVBAR (Bilah navigasi atas)*/
+nav {
+    width: 100%;       /* Lebar penuh layar */
+    margin: auto;
+    display: flex;     /* Layout berdampingan untuk logo dan menu */
+    line-height: 80px; /* Tinggi navbar = 80px, teks otomatis di tengah vertikal */
+    position: sticky;  /* Navbar tetap menempel di atas saat halaman di-scroll */
+    top: 0;            /* Posisi menempel di paling atas */
+    background: #f7c1e6; /* Warna latar navbar */
+    z-index: 1000;     /* Angka besar = tampil di atas elemen lain (tidak tertutup) */
+    border-bottom: 1px solid #000000; /* Garis bawah navbar */
+}
+
+/* Hilangkan bullet point dari daftar link navigasi */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Buat setiap item menu sejajar (berdampingan horizontal) */
+nav ul li {
+    float: left;
+}
+
+/* Gaya teks link di navbar */
+nav ul li a {
+    color: #8f5f76;
+    font-weight: bold;
+    text-align: center;
+    padding: 0px 16px 0px 16px; /* Jarak kiri-kanan antar link */
+    text-decoration: none;
+}
+
+/* Efek saat link di-hover (diberi garis bawah) */
+nav ul li a:hover {
+    text-decoration: underline;
+}
+/*HOME */
+.Home {
+    display: grid;                  /* Aktifkan mode grid */
+    grid-template-columns: 1fr 1fr; /* Bagi jadi 2 kolom sama besar */
+    gap: 48px;                      /* Jarak antara gambar dan teks */
+    align-items: center;            /* Rata tengah secara vertikal */
+    padding: 20px 0 40px 0;
+    min-height: 88vh;               /* Tinggi minimal 88% tinggi layar */
+}
+
+/* Gambar utama di halaman Home */
+.Home img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;                      /* Gambar tidak gepeng, tetap proporsional */
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgb(185, 0, 71); /* Bayangan berwarna merah di bawah gambar */
+}
+
+/* Section umum (pembungkus konten) */
+section {
+    margin: auto;
+    display: flex;
+    margin-bottom: 50px;
+}
+
+/* Kolom teks di sebelah gambar */
+.kolom {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    color: rgb(172, 57, 114);
+}
+
+/* Teks kecil di atas judul (misalnya "Artisan Café — Cahya, Bandung") */
+.kolom .deskripsi {
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Cormorant Garamond', serif;
+    color: #966186;
+}
+
+/* Judul besar (H1) di halaman Home */
+.kolom h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 55px;
+    margin-bottom: 20px;
+    color: #53243f;
+    width: 100%;
+    line-height: 50px; /* Jarak antar baris judul */
+}
+
+/* Kata yang dicetak miring di dalam judul (tag <em>) */
+.kolom h1 em {
+    font-style: italic;
+    color: #af3f8a;
+}
+
+/* Paragraf biasa di dalam kolom */
+.kolom > p {
+    color: #961038;
+    font-size: .95rem;
+    margin-bottom: 32px;
+}
+
+
+/*TOMBOL "Next Menu" (dan tombol pink lainnya) Tombol berbentuk pill (bulat) berwarna pink.*/
+a.tbl-pink {
+    background: #fc5185;
+    border-radius: 20px;   /* Sudut sangat bulat = bentuk pill */
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Efek saat tombol pink di-hover */
+a.tbl-pink:hover {
+    background: #af3f8a; /* Warna lebih gelap saat di-hover */
+    text-decoration: none;
+}
+
+/* Margin dan padding default untuk semua paragraf */
+p {
+    margin: 10px 0px 10px 0px;
+    padding: 10px 0px 10px 0px;
+}
+
+/* ABOUT*/
+.about {
+    background: #f7c1e6;
+    padding: 20px 10% 40px 10%; /* Memberi ruang di kanan-kiri agar tidak mepet layar */
+    display: flex;              /* Aktifkan mode berdampingan */
+    align-items: center;        /* Gambar dan teks rata tengah secara vertikal */
+    justify-content: center;    /* Semua konten di tengah halaman */
+    gap: 50px;                  /* Jarak antara gambar dan teks */
+}
+
+/* Gambar di halaman About */
+.about img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgb(185, 0, 71);
+}
+
+/* Teks kecil deskripsi (dipakai ulang di About) */
+.kolom .deskripsi {
+    color: #800942;
+    margin-bottom: 10px;
+    letter-spacing: 1px;     /* Jarak antar huruf */
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Judul H2 di halaman About */
+.about h2 {
+    font-size: 2.5rem;
+    color: #b0306a;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* Paragraf isi di kolom About */
+.kolom p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;      /* Jarak antar baris agar nyaman dibaca */
+    margin-bottom: 10px;   /* Jarak bawah antar paragraf */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Teks kutipan/quote — tampil miring dan tebal */
+.quote {
+    font-style: italic;
+    font-weight: bold;
+    color: #c93a7f;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+/*RUNNING TEXT (Teks Berjalan) Teks yang bergerak dari kanan ke kiri seperti ticker.*/
+.running-text {
+    width: 100%;
+    overflow: hidden;        /* Sembunyikan teks yang keluar dari kotak */
+    background: #4e2842;
+    white-space: nowrap;     /* Cegah teks turun ke baris baru */
+    margin-top: -50px;
+}
+
+/* Teks di dalam running-text yang akan dianimasikan */
+.running-text p {
+    display: inline-block;
+    padding-left: 100%;      /* Mulai dari luar layar sebelah kanan */
+    animation: jalan 15s linear infinite; /* Animasi berjalan 15 detik, terus berulang */
+    color: #c93a7f;
+    font-weight: bold;
+}
+
+/* Definisi animasi "jalan" — bergerak dari posisi awal ke kiri */
+@keyframes jalan {
+    0%   { transform: translateX(0); }    /* Posisi awal (kanan layar) */
+    100% { transform: translateX(-100%); } /* Posisi akhir (kiri layar) */
+}
+
+/* MENU (Halaman Menu)Kotak pembungkus transparan dengan efek blur (glassmorphism).*/
+.products {
+    width: min(1200px, calc(100% - 2rem)); /* Lebar maksimal 1200px, atau layar - 2rem */
+    margin: 3rem auto 4rem;
+    padding: 2rem;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.42); /* Putih semi-transparan */
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);           /* Efek kaca buram di belakang kotak */
+    box-shadow: 0 22px 60px rgba(59, 30, 39, 0.14); /* Bayangan halus di bawah */
+}
+
+/* Judul tengah di halaman Menu */
+.menu-page .tengah {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 1.7rem;
+}
+
+/* H2 di tengah halaman menu */
+.menu-page .tengah h2,
+.section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem); /* Ukuran responsif: min 2rem, max 3rem */
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+    color: #800942;
+}
+
+/* Paragraf subjudul di halaman menu */
+.menu-page .tengah p {
+    margin-top: 0.9rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+    color: #69224e;
+}
+
+/*TAB FILTER MENU (tombol: Semua / Cold drink / Dessert / dll)*/
+.menu-tabs {
+    display: flex;           /* Tombol-tombol berdampingan */
+    justify-content: center; /* Rata tengah */
+    gap: 0.75rem;            /* Jarak antar tombol */
+    margin-top: 1.6rem;
+    flex-wrap: wrap;         /* Jika tidak muat, tombol turun ke baris baru */
+    margin-bottom: 2.5rem;
+}
+
+/* Gaya setiap tombol tab */
+.tab-btn {
+    border: 1px solid rgba(176, 68, 114, 0.22);
+    background: rgba(255, 253, 254, 0.8);
+    color: #6c5a63;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;   /* Bentuk pill/oval */
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s; /* Animasi smooth saat berubah */
+}
+
+/* Efek saat tombol tab di-hover atau sedang aktif */
+.tab-btn:hover,
+.tab-btn.active {
+    background: #24171f;  /* Latar gelap */
+    color: #fff;          /* Teks putih */
+    border-color: #24171f;
+    transform: translateY(-1px); /* Naik sedikit saat di-hover */
+}
+
+/* ================================================================
+   GRID PRODUK / KARTU MENU
+   Layout kisi untuk menampilkan kartu-kartu produk.
+   ================================================================ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Otomatis sesuaikan jumlah kolom */
+    gap: 1.2rem; /* Jarak antar kartu */
+    margin-top: 2.5rem;
+}
+
+/* Setiap kartu produk */
+.card {
+    background: #ffffff;
+    padding: 5px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Isi kartu tersusun dari atas ke bawah */
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Efek hover kartu — naik dan dapat bayangan */
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(176, 68, 114, 0.22);
+    box-shadow: 0 22px 40px rgba(59, 30, 39, 0.14);
+}
+
+/* Gambar di dalam kartu */
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;  /* Rasio gambar selalu 4:3 */
+    object-fit: cover;    /* Gambar tidak terdistorsi */
+    display: block;
+}
+
+/* Badge/label kecil di sudut kartu (misal: "New", "Best Seller") */
+.card .badge {
+    position: absolute;   /* Posisi absolut di dalam kartu */
+    top: 14px;
+    left: 14px;
+    background: linear-gradient(135deg, var(--accent), #7f3b63); /* Gradien warna */
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase; /* Semua huruf kapital */
+}
+
+/* Nama produk di kartu */
+.card h3 {
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #24171f;
+}
+
+/* Harga produk */
+.card .price {
+    margin: 10px 0;
+    color: #b04472;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Tombol "Tambah ke Keranjang" di kartu */
+.card .btn-about {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    margin: 0 1rem 1rem;
+    text-align: center;
+    background: #24171f;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover tombol tambah ke keranjang */
+.card .btn-about:hover {
+    background: #b04472;
+    transform: translateY(-1px);
+}
+
+/* Kelas untuk menyembunyikan kartu (saat filter aktif) */
+.card.is-hidden {
+    display: none !important; /* !important agar tidak bisa ditimpa gaya lain */
+}
+/* HALAMAN CHECKOUT / PEMBAYARAN*/
+.checkout-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.checkout-section {
+    display: flex;            /* Dua area berdampingan */
+    gap: 40px;                /* Jarak antara area kiri dan kanan */
+    max-width: 1100px;
+    margin: 120px auto;
+    align-items: flex-start;  /* Mulai dari atas, tidak rata tengah vertikal */
+}
+
+/* Sisi kiri: daftar produk di keranjang */
+.checkout-left {
+    flex: 1; /* Mengambil sisa ruang yang tersedia */
+}
+
+/* Sisi kanan: ringkasan pembayaran */
+.checkout-right {
+    width: 380px;       /* Lebar tetap */
+    position: sticky;   /* Tetap terlihat meski kiri di-scroll */
+    top: 120px;
+}
+
+/* Daftar item di keranjang */
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+/* Setiap baris item di keranjang */
+#cart-items li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee; /* Garis pemisah antar item */
+}
+
+/* Gambar kecil produk di keranjang */
+#cart-items li img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Info nama dan harga produk */
+.item-info {
+    flex: 1; /* Mengambil sisa ruang di baris */
+}
+.item-info span {
+    display: block;
+    font-size: 13px;
+    color: #888;
+}
+
+/* Kontrol jumlah produk (tombol + dan -) */
+.qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.qty-ctrl button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #9c0d7d;
+    background: #701164;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+.qty-ctrl button:hover {
+    background: #8f7575;
+}
+
+/* Angka jumlah qty di tengah tombol + dan - */
+.qty-num {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Harga total per item */
+.item-price {
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap; /* Angka tidak terputus ke baris baru */
+}
+
+/* Tombol hapus item (ikon × merah) */
+.btn-hapus {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 18px;
+    padding: 0 4px;
+}
+.btn-hapus:hover {
+    color: #e55; /* Merah saat di-hover */
+}
+
+/* Pesan saat keranjang kosong */
+#empty-msg {
+    text-align: center;
+    color: #aaa;
+    padding: 40px 0;
+    display: none; /* Awalnya tersembunyi, tampil via JavaScript */
+}
+
+/* RINGKASAN PEMBAYARAN (Summary Box)*/
+.summary-box {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+/* Baris di dalam summary (nama : nominal) */
+.summary-row {
+    display: flex;
+    justify-content: space-between; /* Nama di kiri, nominal di kanan */
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* Baris total — tebal dan ada garis atas */
+.summary-row.total {
+    font-weight: 700;
+    font-size: 17px;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+    margin-top: 4px;
+}
+
+/*  METODE PEMBAYARAN (Transfer / Cash / dll)*/
+.metode-wrap {
+    margin-bottom: 20px;
+}
+.metode-wrap h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #3d2b1f;
+    margin-bottom: 12px;
+}
+
+/* Grid 2 kolom untuk pilihan metode */
+.metode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Sembunyikan radio button asli (diganti dengan label yang lebih cantik) */
+.metode-opt {
+    display: none;
+}
+
+/* Label kartu metode bayar */
+.metode-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #5c3d2e;
+    transition: all .2s;
+    user-select: none; /* Teks tidak bisa diseleksi saat diklik */
+}
+.metode-label:hover {
+    border-color: #c8884a;
+    background: #fdf6ee;
+}
+
+/* Tampilan kartu metode saat dipilih (checked) */
+.metode-opt:checked + .metode-label {
+    border-color: #3d2b1f;
+    background: #fdf6ee;
+    color: #3d2b1f;
+    font-weight: 700;
+    box-shadow: 0 2px 10px rgba(61,43,31,.12);
+}
+
+/* Ikon metode bayar (emoji atau gambar) */
+.metode-icon {
+    font-size: 20px;
+}
+
+/* Detail rekening (muncul saat Transfer dipilih, via JavaScript) */
+.detail-transfer {
+    display: none; /* Awalnya tersembunyi */
+    background: #fdf6ee;
+    border: 1px dashed #c8884a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    margin-top: 10px;
+    color: #3d2b1f;
+    line-height: 1.8;
+}
+.detail-transfer strong {
+    font-size: 15px;
+}
+
+/*TOMBOL CHECKOUT Tombol besar untuk menyelesaikan pembayaran.*/
+#btn-checkout {
+    width: 100%;
+    padding: 14px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+#btn-checkout:hover {
+    background: #555;
+}
+/*STRUK Popup struk yang muncul setelah checkout berhasil.*/
+/* Overlay gelap di belakang struk */
+#struk-overlay {
+    display: none;        /* Awalnya tersembunyi */
+    position: fixed;      /* Menutupi seluruh layar */
+    inset: 0;             /* Sama dengan top:0; right:0; bottom:0; left:0; */
+    background: rgba(0,0,0,.5); /* Latar hitam transparan 50% */
+    z-index: 9999;        /* Di atas semua elemen */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tampilkan overlay saat kelas .show ditambahkan (via JavaScript) */
+#struk-overlay.show {
+    display: flex;
+}
+
+/* Kertas struk */
+.struk {
+    background: #fff;
+    width: 320px;
+    border-radius: 16px;
+    overflow: hidden; /* Konten dalam kotak tidak keluar */
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    font-family: 'Courier New', monospace; /* Font monospace seperti struk asli */
+}
+
+/* Header struk (bagian atas gelap) */
+.struk-head {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 16px 16px;
+}
+.struk-head h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+.struk-head p {
+    margin: 0;
+    font-size: 12px;
+    opacity: .7;
+}
+
+/* Badan struk */
+.struk-body {
+    padding: 20px 20px 0;
+}
+
+/* Setiap baris di struk */
+.struk-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 4px 0;
+}
+
+/* Garis putus-putus pemisah di struk */
+.struk-divider {
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin: 12px 0;
+}
+
+/* Baris total di struk */
+.struk-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+    padding-bottom: 16px;
+}
+
+/* Bagian bawah struk (ucapan terima kasih, dll) */
+.struk-footer {
+    text-align: center;
+    padding: 16px;
+    background: #f9f9f9;
+    border-top: 1px dashed #ddd;
+    font-size: 12px;
+    color: #888;
+}
+.struk-footer p {
+    margin: 4px 0;
+}
+
+/* Tombol tutup struk */
+#btn-tutup-struk {
+    margin-top: 12px;
+    padding: 8px 24px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/*FOOTER (Bagian Bawah Halaman)*/
+footer {
+    background: #75646d;
+    padding: 80px 0 48px 0;
+}
+
+/* Grid footer: kolom brand lebih lebar dari kolom lainnya */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Kolom 1 dua kali lebih lebar */
+    gap: 44px;
+    margin-bottom: 48px;
+}
+
+/* Nama brand besar di footer */
+.brand-nama {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #eaeff5;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Sub-teks kecil di bawah nama brand */
+.brand-sub {
+    font-size: .6rem;
+    letter-spacing: .22em;      /* Jarak huruf lebar = kesan elegan */
+    text-transform: uppercase;
+    color: #f2c6f3;
+    display: block;
+    margin-bottom: 14px;
+}
+
+/* Paragraf deskripsi di kolom brand */
+.footer-brand p {
+    color: #000000;
+    font-size: .87rem;
+}
+
+/* Judul setiap kolom footer */
+.footer-col h4 {
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #eaeff5;
+    margin-bottom: 14px;
+}
+
+/* Teks dan link di kolom footer */
+.footer-col p,
+.footer-col a {
+    color: #000000;
+    font-size: .86rem;
+    display: block;
+    margin-bottom: 8px;
+    transition: color .25s;
+}
+
+/* Hover link footer */
+.footer-col a:hover {
+    color: #f2c6f3;
+}
+
+/* Bagian paling bawah footer (copyright dan ikon hati) */
+.footer-bawah {
+    padding-top: 24px;
+    border-top: 1px solid rgb(12, 11, 11);
+    display: flex;
+    justify-content: space-between; /* Teks di kiri, ikon di kanan */
+    align-items: center;
+}
+.footer-bawah p {
+    font-size: .67rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgb(253, 235, 246);
+}
+.footer-bawah span {
+    font-size: 1.2rem;
+    color: #b40264; /* Ikon hati berwarna pink */
+}
+
+/* ── Halaman Kritik & Saran ── */
+.ks-hero {
+    background: linear-gradient(135deg, #f7c1e6c5 0%, #f9d0ec 100%);
+    padding: 60px 0 40px;
+    text-align: center;
+}
+.ks-hero .deskripsi {
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    color: #966186;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.ks-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 3rem;
+    color: #53243f;
+    margin: 10px 0 14px;
+    line-height: 1.1;
+}
+.ks-hero p {
+    color: #7a3a5a;
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ── Layout dua kolom ── */
+.ks-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 50px 0 70px;
+    align-items: start;
+}
+
+/* ── Form Kirim Review ── */
+.ks-form-box {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: 0 12px 40px rgba(143, 50, 100, 0.12);
+}
+.ks-form-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #53243f;
+    margin-bottom: 6px;
+}
+.ks-form-box > p {
+    font-size: 0.88rem;
+    color: #966186;
+    margin-bottom: 24px;
+}
+
+.form-group { margin-bottom: 18px;}
+.form-group label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #53243f;
+    margin-bottom: 7px;
+    letter-spacing: 0.03em;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e0b8d0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #3d1a2f;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { outline: none; border-color: #c2185b; box-shadow: 0 0 0 3px rgba(194,24,91,0.1);}
+.form-group textarea {resize: vertical; min-height: 110px;}
+
+/* ── Bintang Rating ── */
+.star-group {margin-bottom: 20px;}
+.star-group label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #53243f;
+    margin-bottom: 10px;
+}
+.stars {
+    display: flex;
+    gap: 6px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+.stars input { display: none; }
+.stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin: 0;
+}
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {color: #f59e0b;}
+
+ /* ── Tombol Kirim ── */
+.btn-kirim {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #c2185b, #e91e8c);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.03em;
+}
+.btn-kirim:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+/* ── Daftar Review ── */
+.ks-reviews h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #53243f;
+    margin-bottom: 6px;
+}
+.ks-reviews > p {
+    font-size: 0.88rem;
+    color: #966186;
+    margin-bottom: 24px;
+}
+/* ── Rating Rata-Rata ── */
+
+/* ── Kartu Review ── */
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+.review-list::-webkit-scrollbar { width: 5px; }
+.review-list::-webkit-scrollbar-track { background: transparent; }
+.review-list::-webkit-scrollbar-thumb { background: #e0b8d0; border-radius: 4px; }
+
+.review-card {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(240,174,212,0.5);
+    border-radius: 16px;
+    padding: 18px 20px;
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.2s;
+}
+.review-card:hover {box-shadow: 0 8px 24px rgba(194,24,91,0.1);}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.review-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e91e8c, #c2185b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+.review-meta { flex: 1; }
+.review-name {
+    font-weight: 700;
+    color: #3d1a2f;
+    font-size: 0.92rem;
+}
+.review-date {
+    font-size: 0.75rem;
+    color: #c09aaf;
+    margin-top: 2px;
+}
+.review-stars {
+    font-size: 0.95rem;
+    color: #f59e0b;
+}
+.review-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #c2185b, #e91e8c);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+.review-text {
+    font-size: 0.87rem;
+    color: #5a3a4a;
+    line-height: 1.6;
+}
+
+/* ── Toast notifikasi ── */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #c2185b;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 9999;
+    pointer-events: none;
+}
+#toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Responsive ── */
+ @media (max-width: 768px) {
+    .ks-layout { grid-template-columns: 1fr; }
+    .ks-hero h1 { font-size: 2.2rem; }
+}
+
+/*produk Art Happy di keranjang.Badge label kecil "Art Happy" */
+.art-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #c2185b, #e91e8c);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 3px;
+    letter-spacing: 0.04em;
+}
+
+/* Item Art di daftar keranjang */
+li.cart-item-art {
+    flex-wrap: wrap;        /* Boleh turun ke baris baru jika tidak muat */
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px dashed #f0c0d8;
+}
+li.cart-item-art > img {
+    align-self: flex-start;
+}
+
+/* Kotak add-on (pilihan tambahan) untuk produk Art */
+.art-addon-box {
+    width: 100%;
+    background: linear-gradient(135deg, #fff0f8, #fce8f3);
+    border: 1.5px solid #f0aed4;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Judul di dalam kotak add-on */
+.art-addon-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #880e4f;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0.03em;
+}
+
+/* Label bagian di dalam add-on (dengan garis horizontal otomatis) */
+.addon-section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #6a1a40;
+    margin: 0 0 8px 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Garis horizontal otomatis setelah label bagian */
+.addon-section-label::after {
+    content: '';    /* Konten kosong agar pseudo-element bisa ditampilkan */
+    flex: 1;        /* Garis memanjang mengisi sisa ruang */
+    height: 1px;
+    background: #f0aed4;
+}
+
+/* Baris pilihan add-on (label + dropdown) */
+.art-addon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.art-addon-row label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5a1a3a;
+    white-space: nowrap;
+    min-width: 100px;
+}
+
+/* Dropdown/select untuk pilihan add-on */
+select.art-select {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1.5px solid #e0aac8;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    min-width: 180px;
+}
+select.art-select:focus {
+    outline: none;
+    border-color: #c2185b; /* Garis border berubah warna saat aktif */
+}
+
+/* Grid kartu mentor */
+.mentor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+/* Kartu setiap mentor */
+.mentor-card {
+    background: #fff;
+    border: 2px solid #f0c0d8;
+    border-radius: 12px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    user-select: none;
+    position: relative;
+}
+.mentor-card:hover {
+    border-color: #c2185b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(194,24,91,0.15);
+}
+
+/* Kartu mentor saat dipilih */
+.mentor-card.selected {
+    border-color: #c2185b;
+    background: linear-gradient(135deg, #fff0f8, #fce4f0);
+    box-shadow: 0 6px 20px rgba(194,24,91,0.2);
+}
+
+/* Tanda centang di sudut kanan atas kartu mentor yang dipilih */
+.mentor-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: #c2185b;
+}
+
+/* Foto avatar mentor */
+.mentor-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;       /* Foto berbentuk lingkaran */
+    object-fit: cover;
+    border: 2px solid #f0aed4;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+/* Nama mentor */
+.mentor-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #3d0f2a;
+    margin: 0 0 4px;
+}
+
+/* Keahlian mentor */
+.mentor-skill {
+    font-size: 0.7rem;
+    color: #c2185b;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+/* Daftar sesi yang tersedia per mentor */
+.mentor-sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+/* Tombol pilih sesi */
+.mentor-session-btn {
+    font-size: 0.68rem;
+    border: 1px solid #e0aac8;
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: #fdf8fb;
+    color: #5a1a3a;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-align: left;
+    line-height: 1.4;
+}
+.mentor-session-btn:hover,
+.mentor-session-btn.active {
+    background: #c2185b;
+    color: #fff;
+    border-color: #c2185b;
+}
+
+/* Tombol "Tanpa mentor" */
+.no-mentor-btn {
+    font-size: 0.75rem;
+    background: none;
+    border: 1.5px dashed #ddd;
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: #aaa;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s;
+}
+.no-mentor-btn:hover {
+    border-color: #c2185b;
+    color: #c2185b;
+}
+.no-mentor-btn.active {
+    border-color: #c2185b;
+    color: #c2185b;
+    background: #fff0f8;
+}
+
+/* Ringkasan biaya add-on yang dipilih */
+.art-addon-extra {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #c2185b;
+    margin: 0;
+    padding: 6px 10px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #f0aed4;
+    text-align: right;
+}
+
+/* Baris add-on di dalam struk */
+.struk-addon span:first-child {
+    color: #bbb;
+    font-size: 11px;
+}
+.struk-addon span:last-child {
+    color: #e91e8c;
+    font-size: 11px;
+}

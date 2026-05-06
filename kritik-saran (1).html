@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cafe with you</title>
+    <link rel="stylesheet" href="style (6).css">
+</head>
+<body>
+
+    <!-- ═══ NAVBAR ══════════════════════════════════════ -->
+    <nav>
+        <div class="wrapper">
+            <div class="logo"><a href=''> Cafe with you </a></div>
+            <div class="menu">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu (8).html">Menu</a></li>
+                    <li><a href="pembayran (5).html" class="cart-link">Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                    <li><a href="kritik-saran (1).html" class="btn-reserve">Kritik &amp; Saran</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ════════════════════════════════════════ -->
+    <div class="ks-hero">
+        <p class="deskripsi">✦ Suara Kamu Penting ✦</p>
+        <h1>Kritik &amp; Saran</h1>
+        <p>Bantu kami jadi lebih baik. Setiap ulasan adalah hadiah untukmu dan untuk kami.</p>
+    </div>
+
+    <!-- ═══ KONTEN UTAMA ═════════════════════════════════ -->
+    <div class="wrapper">
+        <div class="ks-layout">
+
+            <!-- ── KOLOM KIRI: Form ── -->
+            <div class="ks-form-box">
+                <h2>Tulis Ulasanmu</h2>
+                <p>Bagikan pengalaman kamu di Cafe with you </p>
+
+                <div class="form-group">
+                    <label>Nama Kamu</label>
+                    <input type="text" id="inp-nama" placeholder="contoh: Cahya" maxlength="40"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Kategori Ulasan</label>
+                    <select id="inp-kategori">
+                        <option value="">— Pilih kategori —</option>
+                        <option value="Makanan & Minuman"> Makanan &amp; Minuman</option>
+                        <option value="Pelayanan"> Pelayanan</option>
+                        <option value="Suasana & Tempat"> Suasana &amp; Tempat</option>
+                    </select>
+                </div>
+
+                <div class="star-group">
+                    <label>Rating</label>
+                    <div class="stars">
+                        <input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+                        <input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+                        <input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+                        <input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+                        <input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ulasan / Saran Kamu</label>
+                    <textarea id="inp-pesan" placeholder="Ceritakan pengalamanmu di sini... ☕"></textarea>
+                </div>
+
+                <button class="btn-kirim" onclick="kirimReview()">Kirim Ulasan ✦</button>
+            </div>
+
+            <!-- ── KOLOM KANAN: Daftar Review ── -->
+            <div class="ks-reviews">
+                <h2>Ulasan Pengunjung</h2>
+                <p>Lihat apa kata tamu-tamu setia kami </p>
+                <!-- List Review -->
+                <div class="review-list" id="review-list"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Toast Notifikasi ── -->
+    <div id="toast">✓ Ulasan berhasil dikirim! Terima kasih </div>
+
+    <!-- ── Footer ── -->
+    <script>
+        // ── Data review (disimpan di memory) ──
+        const reviews = [];
+
+        function getInisial(nama) {
+            return nama.trim().charAt(0).toUpperCase();
+        }
+
+        function getStarDisplay(n) {
+            return '★'.repeat(n) + '☆'.repeat(5 - n);
+        }
+
+        function getTanggal() {
+            const d = new Date();
+            const opts = { day: 'numeric', month: 'long', year: 'numeric' };
+            return d.toLocaleDateString('id-ID', opts);
+        }
+
+        function updateRataRata() {
+            const semua = document.querySelectorAll('.review-stars');
+            let total = 0, count = 0;
+            semua.forEach(el => {
+                const bintang = (el.textContent.match(/★/g) || []).length;
+                total += bintang;
+                count++;
+            });
+            if (count > 0) {
+                document.getElementById('rata-rata').textContent = (total / count).toFixed(1);
+                document.getElementById('jumlah-ulasan').textContent = `dari ${count} ulasan`;
+            }
+        }
+
+        function tampilkanToast(pesan) {
+            const t = document.getElementById('toast');
+            t.textContent = pesan;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function kirimReview() {
+            const nama = document.getElementById('inp-nama').value.trim();
+            const pesan = document.getElementById('inp-pesan').value.trim();
+            const kategori = document.getElementById('inp-kategori').value;
+            const ratingEl = document.querySelector('input[name="rating"]:checked');
+
+            if (!nama) { tampilkanToast(' Masukkan nama kamu dulu ya!'); return; }
+            if (!ratingEl) { tampilkanToast(' Pilih rating bintang dulu!'); return; }
+            if (!pesan) { tampilkanToast(' Tulis ulasan kamu dulu!'); return; }
+
+            const rating = parseInt(ratingEl.value);
+            const kat = kategori || 'Lainnya';
+
+            // Buat kartu review baru
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.style.animation = 'none';
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="review-avatar">${getInisial(nama)}</div>
+                    <div class="review-meta">
+                        <div class="review-name">${nama}</div>
+                        <div class="review-date">${getTanggal()}</div>
+                    </div>
+                    <div class="review-stars">${getStarDisplay(rating)}</div>
+                </div>
+                <div class="review-tag">${kat}</div>
+                <p class="review-text">${pesan}</p>
+            `;
+
+            // Taruh di atas daftar
+            const list = document.getElementById('review-list');
+            list.insertBefore(card, list.firstChild);
+
+            // Reset form
+            document.getElementById('inp-nama').value = '';
+            document.getElementById('inp-pesan').value = '';
+            document.getElementById('inp-kategori').value = '';
+            document.querySelectorAll('input[name="rating"]').forEach(r => r.checked = false);
+
+            updateRataRata();
+            tampilkanToast('✓ Ulasan berhasil dikirim! Terima kasih ');
+        }
+
+        // Hitung rata-rata awal
+        updateRataRata();
+    </script>
+
+</body>
+</html>

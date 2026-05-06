@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Cafe with you</title>
+        <link rel="stylesheet" href="style (6).css">
+    </head>
+    <body>
+
+        <!-- ═══ NAVBAR ══════════════════════════════════════ -->
+         <nav>
+            <div class="wrapper">
+                <div class="logo"><a href= ''>Cafe with you</a></div>
+                <div class="menu">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu (8).html">Menu</a></li>
+                        <li><a href="pembayran (5).html" class="cart-link">Cart <span class="cart-count" data-cart-count>0</span></a></li>
+                        <li><a href="kritik-saran (1).html" class="btn-reserve">Kritik &amp; Saran</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ═══ CHECKOUT ══════════════════════════════════════ -->
+        <section class="checkout-section" id="checkout">
+            <div class="checkout-left">
+                <h2>🛒 Keranjang Belanja</h2>
+                <p id="empty-msg">Keranjangmu masih kosong. <a href="menu (8).html">Lihat menu →</a></p>
+                <ul id="cart-items"></ul>
+            </div>
+
+            <div class="checkout-right">
+                <div id="summary-wrap">
+                    <div class="summary-box">
+                        <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+                        <div class="summary-row"><span>Pajak (10%)</span><span id="pajak">Rp 0</span></div>
+                        <div class="summary-row total"><span>Total</span><span id="total">Rp 0</span></div>
+                    </div>
+
+                    <div class="metode-wrap">
+                        <h3>Pilih Metode Pembayaran</h3>
+                        <div class="metode-grid">
+                            <input type="radio" name="metode" id="m-cash" value="Tunai (Cash)" class="metode-opt">
+                            <label for="m-cash" class="metode-label">
+                                <span class="metode-icon"></span> Tunai
+                            </label>
+
+                            <input type="radio" name="metode" id="m-qris" value="QRIS" class="metode-opt">
+                            <label for="m-qris" class="metode-label">
+                                <span class="metode-icon"></span> QRIS
+                            </label>
+
+                            <input type="radio" name="metode" id="m-bca" value="Transfer BCA" class="metode-opt">
+                            <label for="m-bca" class="metode-label">
+                                <span class="metode-icon"></span> Transfer BCA
+                            </label>
+                        </div>
+
+                        <div class="detail-transfer" id="detail-bca">
+                             <strong>Transfer BCA</strong><br>
+                            No. Rekening: <strong>0105007019</strong><br>
+                            Atas Nama: <strong>Cafe With You</strong><br>
+                            <small>Kirim bukti transfer ke kasir ya! </small>
+                        </div>
+                        
+                        <div class="detail-transfer" id="detail-qris">
+                             <strong>QRIS</strong><br>
+                            Scan QR di kasir atau tunjukkan ke barista.<br>
+                            <small>Berlaku untuk semua e-wallet & m-banking.</small>
+                        </div>
+                    </div>
+
+                    <button id="btn-checkout">Bayar Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ STRUK POPUP ══════════════════════════════════ -->
+        <div id="struk-overlay">
+            <div class="struk">
+                <div class="struk-head">
+                    <h3> CAFE WITH YOU</h3>
+                    <p id="struk-tanggal"></p>
+                </div>
+                <div class="struk-body">
+                    <div id="struk-items"></div>
+                    <div class="struk-row"><span>Metode Bayar</span><span id="struk-metode">—</span></div>
+                    <hr class="struk-divider">
+                    <div class="struk-row"><span>Subtotal</span><span id="struk-subtotal"></span></div>
+                    <div class="struk-row"><span>Pajak (10%)</span><span id="struk-pajak"></span></div>
+                    <hr class="struk-divider">
+                    <div class="struk-total"><span>TOTAL</span><span id="struk-total"></span></div>
+                </div>
+                <div class="struk-footer">
+                    <p> Terima kasih sudah berkunjung!</p>
+                    <p>Semoga harimu menyenangkan~</p>
+                    <button id="btn-tutup-struk">Selesai</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+            function getCart() { return JSON.parse(localStorage.getItem('cafeCart') || '[]'); }
+            function saveCart(c) { localStorage.setItem('cafeCart', JSON.stringify(c)); }
+
+            // ── Data mentor ──────────────────────────────────────
+            const MENTORS = [
+                {
+                    id: 'nataachaii',
+                    name: 'Nataachaii',
+                    skill: 'Lukis Kanvas',
+                    img: 'https://i.pinimg.com/1200x/b2/cb/0d/b2cb0d434c816eb025d3ac6b21743e2d.jpg',
+                    sessions: [
+                        { label: '1 Jam', duration: '60 mnt', price: 75000 },
+                        { label: '2 Jam', duration: '120 mnt', price: 130000 },
+                        { label: 'Private', duration: '3 Jam', price: 210000 },
+                    ]
+                },
+                {
+                    id: 'metaa',
+                    name: 'Metaa',
+                    skill: 'Watercolor',
+                    img: 'https://i.pinimg.com/736x/d9/9f/e2/d99fe26cebe805d0b8c3f1e566d206a9.jpg',
+                    sessions: [
+                        { label: '1 Jam', duration: '60 mnt', price: 65000 },
+                        { label: '2 Jam', duration: '120 mnt', price: 115000 },
+                        { label: 'Private', duration: '3 Jam', price: 180000 },
+                    ]
+                },
+                {
+                    id: 'archenn',
+                    name: 'Archenn',
+                    skill: 'Totebag Art',
+                    img: 'https://i.pinimg.com/736x/97/95/33/9795332a2d967746f3bb6d8f77dd4f57.jpg',
+                    sessions: [
+                        { label: '1 Jam', duration: '60 mnt', price: 60000 },
+                        { label: '2 Jam', duration: '120 mnt', price: 105000 },
+                        { label: 'Private', duration: '3 Jam', price: 160000 },
+                    ]
+                },
+                {
+                    id: 'naraa',
+                    name: 'Naraa',
+                    skill: 'Sketch & Ilustrasi',
+                    img: 'https://i.pinimg.com/736x/15/51/e9/1551e9602862de6f6f4a8d14a3774974.jpg',
+                    sessions: [
+                        { label: '1 Jam', duration: '60 mnt', price: 70000 },
+                        { label: '2 Jam', duration: '120 mnt', price: 120000 },
+                        { label: 'Private', duration: '3 Jam', price: 195000 },
+                    ]
+                },
+            ];
+
+            // ── Dropdown studio ──────────────────────────────────
+            const STUDIO_OPTS = [
+                { label: 'Tidak pakai Studio', value: 0 },
+                { label: '🖼️ Studio 1 Jam — +Rp 50.000', value: 50000 },
+                { label: '🖼️ Studio 2 Jam — +Rp 90.000', value: 90000 },
+                { label: '🖼️ Studio Full Day (4 Jam) — +Rp 160.000', value: 160000 },
+            ];
+
+            function updateCartCount() {
+                const total = getCart().reduce((s, i) => s + i.qty, 0);
+                document.querySelectorAll('[data-cart-count]').forEach(el => el.textContent = total);
+            }
+
+            function saveAddon(idx, key, value) {
+                const cart = getCart();
+                if (typeof value === 'string' && !isNaN(value)) value = parseInt(value);
+                cart[idx][key] = value;
+                saveCart(cart);
+                renderCart();
+            }
+
+            function pickMentorSession(cartIdx, mentorId, sessionIdx) {
+                const cart = getCart();
+                // toggle off jika klik ulang sesi yang sama
+                if (cart[cartIdx].mentorId === mentorId && cart[cartIdx].mentorSession === sessionIdx) {
+                    cart[cartIdx].mentorId      = null;
+                    cart[cartIdx].mentorSession = null;
+                    cart[cartIdx].mentorPrice   = 0;
+                } else {
+                    const mentor  = MENTORS.find(m => m.id === mentorId);
+                    const session = mentor.sessions[sessionIdx];
+                    cart[cartIdx].mentorId      = mentorId;
+                    cart[cartIdx].mentorSession = sessionIdx;
+                    cart[cartIdx].mentorPrice   = session.price;
+                }
+                saveCart(cart);
+                renderCart();
+            }
+
+            function clearMentor(cartIdx) {
+                const cart = getCart();
+                cart[cartIdx].mentorId      = null;
+                cart[cartIdx].mentorSession = null;
+                cart[cartIdx].mentorPrice   = 0;
+                saveCart(cart);
+                renderCart();
+            }
+
+            function buildStudioSelect(idx, currentVal) {
+                return `<select class="art-select" onchange="saveAddon(${idx},'studioAddon',this.value)">
+                    ${STUDIO_OPTS.map(o => `<option value="${o.value}" ${o.value == currentVal ? 'selected' : ''}>${o.label}</option>`).join('')}
+                </select>`;
+            }
+
+            function buildMentorGrid(cartIdx, item) {
+                const selMentor  = item.mentorId      || null;
+                const selSession = item.mentorSession != null ? item.mentorSession : -1;
+                const noMentorActive = !selMentor ? 'active' : '';
+
+                let html = `<div class="mentor-grid">`;
+                MENTORS.forEach(m => {
+                    const isSelected = selMentor === m.id;
+                    html += `<div class="mentor-card ${isSelected ? 'selected' : ''}">
+                        <img class="mentor-avatar" src="${m.img}" alt="${m.name}">
+                        <p class="mentor-name">${m.name}</p>
+                        <p class="mentor-skill">${m.skill}</p>
+                        <div class="mentor-sessions">`;
+                    m.sessions.forEach((s, si) => {
+                        const isActiveSession = isSelected && selSession === si;
+                        html += `<button class="mentor-session-btn ${isActiveSession ? 'active' : ''}"
+                            onclick="pickMentorSession(${cartIdx},'${m.id}',${si})">
+                            ${s.label} · ${s.duration}<br>+${fmt(s.price)}
+                        </button>`;
+                    });
+                    html += `</div></div>`;
+                });
+                html += `</div>`;
+                html += `<button class="no-mentor-btn ${noMentorActive}" onclick="clearMentor(${cartIdx})">
+                    Tidak pakai mentor
+                </button>`;
+                return html;
+            }
+
+            function renderCart() {
+                const cart = getCart();
+                const ul   = document.getElementById('cart-items');
+                const wrap = document.getElementById('summary-wrap');
+                const empt = document.getElementById('empty-msg');
+                ul.innerHTML = '';
+
+                if (!cart.length) {
+                    empt.style.display = 'block';
+                    wrap.style.display = 'none';
+                    return;
+                }
+
+                empt.style.display = 'none';
+                wrap.style.display = 'block';
+
+                let subtotal = 0;
+                cart.forEach((item, idx) => {
+                    const studioVal  = item.studioAddon || 0;
+                    const mentorVal  = item.mentorPrice  || 0;
+                    const addonTotal = (studioVal + mentorVal) * item.qty;
+                    const itemTotal  = (item.price * item.qty) + addonTotal;
+                    subtotal += itemTotal;
+
+                    const li = document.createElement('li');
+                    li.className = item.isArt ? 'cart-item-art' : '';
+
+                    // Hitung total addon info text
+                    let addonInfo = '';
+                    if (item.isArt && (studioVal > 0 || mentorVal > 0)) {
+                        addonInfo = `<p class="art-addon-extra">Tambahan layanan: +${fmt(addonTotal)} (×${item.qty} item = +${fmt(addonTotal)})</p>`;
+                    }
+
+                    li.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="item-info">
+                            <strong>${item.name}</strong>
+                            ${item.isArt ? '<span class="art-tag">🎨 Art Happy</span>' : ''}
+                            <span>${fmt(item.price)} / item</span>
+                        </div>
+                        <div class="qty-ctrl">
+                            <button data-idx="${idx}" data-act="minus">−</button>
+                            <span class="qty-num">${item.qty}</span>
+                            <button data-idx="${idx}" data-act="plus">+</button>
+                        </div>
+                        <span class="item-price">${fmt(itemTotal)}</span>
+                        <button class="btn-hapus" data-idx="${idx}" data-act="del">✕</button>
+                        ${item.isArt ? `
+                        <div class="art-addon-box">
+                            <p class="art-addon-title">✨ Tambah Layanan Art (opsional)</p>
+
+                            <div>
+                                <p class="addon-section-label">🖼️ Sewa Studio</p>
+                                <div class="art-addon-row">
+                                    <label>Pilih durasi</label>
+                                    ${buildStudioSelect(idx, studioVal)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="addon-section-label">👩‍🎨 Pilih Mentor</p>
+                                ${buildMentorGrid(idx, item)}
+                            </div>
+
+                            ${addonInfo}
+                        </div>` : ''}
+                    `;
+                    ul.appendChild(li);
+                });
+
+                const pajak = Math.round(subtotal * 0.1);
+                document.getElementById('subtotal').textContent = fmt(subtotal);
+                document.getElementById('pajak').textContent    = fmt(pajak);
+                document.getElementById('total').textContent    = fmt(subtotal + pajak);
+                updateCartCount();
+            }
+
+            // ── Qty / hapus ───────────────────────────────────────
+            document.getElementById('cart-items').addEventListener('click', e => {
+                const btn = e.target.closest('[data-act]');
+                if (!btn) return;
+                const idx  = +btn.dataset.idx;
+                const cart = getCart();
+                if (btn.dataset.act === 'plus')  { cart[idx].qty += 1; }
+                if (btn.dataset.act === 'minus') { cart[idx].qty -= 1; if (cart[idx].qty < 1) cart.splice(idx, 1); }
+                if (btn.dataset.act === 'del')   { cart.splice(idx, 1); }
+                saveCart(cart);
+                renderCart();
+            });
+
+            // ── Tampilkan detail rekening ─────────────────────────
+            document.querySelectorAll('input[name="metode"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    document.getElementById('detail-bca').style.display  = 'none';
+                    document.getElementById('detail-qris').style.display = 'none';
+                    if (radio.value === 'Transfer BCA') document.getElementById('detail-bca').style.display  = 'block';
+                    if (radio.value === 'QRIS')         document.getElementById('detail-qris').style.display = 'block';
+                });
+            });
+
+            // ── Bayar ─────────────────────────────────────────────
+            document.getElementById('btn-checkout').addEventListener('click', () => {
+                const cart   = getCart();
+                const metode = document.querySelector('input[name="metode"]:checked');
+
+                if (!cart.length) { alert('Keranjang masih kosong!'); return; }
+                if (!metode)      { alert('Pilih metode pembayaran dulu ya! 😊'); return; }
+
+                let subtotal = 0, html = '';
+                cart.forEach(item => {
+                    /*Jadi ketika user tidak pilih studio dan tidak pilih mentor, kedua variabel otomatis bernilai 0, bukan error*/
+                    const studioVal  = item.studioAddon || 0;
+                    const mentorVal  = item.mentorPrice  || 0;
+                    const addonTotal = (studioVal + mentorVal) * item.qty;
+                    const itemTotal  = (item.price * item.qty) + addonTotal;
+                    subtotal += itemTotal;
+
+                    const studioLabel = STUDIO_OPTS.find(o => o.value === studioVal)?.label.replace(/^🖼️ /, '') || '';
+
+                    let mentorLabel = '';
+                    if (item.mentorId && item.mentorSession != null) {
+                        const m = MENTORS.find(x => x.id === item.mentorId);
+                        const s = m?.sessions[item.mentorSession];
+                        if (m && s) mentorLabel = `Mentor ${m.name} · ${s.label} (${s.duration})`;
+                    }
+
+                    html += `<div class="struk-row">
+                        <span>${item.name} x${item.qty}</span>
+                        <span>${fmt(item.price * item.qty)}</span>
+                    </div>`;
+                    if (studioVal > 0)   html += `<div class="struk-row struk-addon"><span>  └ ${studioLabel}</span><span>+${fmt(studioVal * item.qty)}</span></div>`;
+                    if (mentorVal > 0)   html += `<div class="struk-row struk-addon"><span>  └ ${mentorLabel}</span><span>+${fmt(mentorVal * item.qty)}</span></div>`;
+                });
+                const pajak = Math.round(subtotal * 0.1);
+
+                document.getElementById('struk-items').innerHTML      = html;
+                document.getElementById('struk-metode').textContent   = metode.value;
+                document.getElementById('struk-subtotal').textContent = fmt(subtotal);
+                document.getElementById('struk-pajak').textContent    = fmt(pajak);
+                document.getElementById('struk-total').textContent    = fmt(subtotal + pajak);
+                document.getElementById('struk-tanggal').textContent  =
+                    new Date().toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
+
+                document.getElementById('struk-overlay').classList.add('show');
+                localStorage.removeItem('cafeCart');
+                renderCart();
+            });
+
+            document.getElementById('btn-tutup-struk').addEventListener('click', () => {
+                document.getElementById('struk-overlay').classList.remove('show');
+            });
+
+            renderCart();
+        </script>
+        
+    </body>
+</html>
